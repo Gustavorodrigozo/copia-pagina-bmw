@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW Premium Selection - Offline</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<!-- ============================================================
+     BARRA FLOTANTE DERECHA (3 iconos con tooltip)
+============================================================ -->
+<aside class="barra-flotante" aria-label="Accesos rápidos">
+
+    <a href="#contacto" class="barra-flotante-item" aria-label="Contáctenos">
+        <span class="barra-flotante-icono">
+            <!-- Icono teléfono -->
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+        </span>
+        <span class="barra-flotante-texto">Contáctenos</span>
+    </a>
+
+    <a href="#vehiculos" class="barra-flotante-item" aria-label="Vehículos disponibles">
+        <span class="barra-flotante-icono">
+            <!-- Icono coche -->
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 17h14M5 17a2 2 0 0 1-2-2v-3l2-5h14l2 5v3a2 2 0 0 1-2 2M5 17a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2m6 0a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2"/>
+                <circle cx="7.5" cy="14.5" r="1.5"/>
+                <circle cx="16.5" cy="14.5" r="1.5"/>
+            </svg>
+        </span>
+        <span class="barra-flotante-texto">Vehículos disponibles</span>
+    </a>
+
+    <a href="#alertas" class="barra-flotante-item" aria-label="Alertas de búsqueda">
+        <span class="barra-flotante-icono">
+            <!-- Icono campana -->
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+        </span>
+        <span class="barra-flotante-texto">Alertas de búsqueda</span>
+    </a>
+
+</aside>
+
+<body>
+
+    <!-- ============================================================
+         FONDO: CARRUSEL CON DESPLAZAMIENTO
+ <!-- ============================================================
+     FONDO: CARRUSEL CON DESPLAZAMIENTO
+============================================================ -->
+<div class="bg-carousel" id="bgCarousel">
+    <div class="bg-track" id="bgTrack">
+        <div class="bg-slide">
+            <img src="carro.bmp" alt="BMW Fondo 1">
+            <div class="bg-text">
+                <h2>Es el momento de tenerlo todo.</h2>
+                <p>BMW X1 Híbrido Enchufable con 3 años de garantía y condiciones especiales.</p>
+            </div>
+        </div>
+        <div class="bg-slide">
+            <img src="carro2.bmp" alt="BMW Fondo 2">
+            <div class="bg-text">
+                <h2>Lo difícil es resistirse.</h2>
+                <p>BMW X2 con 3 años de garantía, menos de 1 año de antigüedad y condiciones especiales.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Flechas y dots FUERA del carrusel (con z-index alto y pointer-events: auto) -->
+<button class="bg-arrow prev" id="bgPrev" aria-label="Anterior" type="button">&#10094;</button>
+<button class="bg-arrow next" id="bgNext" aria-label="Siguiente" type="button">&#10095;</button>
+
+<div class="bg-dots" id="bgDots">
+    <span class="bg-dot active" data-index="0"></span>
+    <span class="bg-dot" data-index="1"></span>
+</div>
+
+    <!-- ===== Barra de navegación ===== -->
+    <nav id="mainNav">
+        <ul>
+            <li><a data-seccion="inicio">Inicio</a></li>
+            <li><a data-seccion="servicios">BMW Outlet</a></li>
+            <li><a data-seccion="productos">BMW Premium Selection</a></li>
+            <li><button class="botonmuerto1" type="button">Concesionarios</button></li>
+            <li><button class="botonmuerto1" type="button">Valoración de tu vehículo</button></li>
+            <li><button class="botonmuerto1" type="button">Buscar</button></li>
+        </ul>
+        <img id="logo" src="bmw.png" alt="Logo BMW" class="logo">
+    </nav>
+<div class="espacio-blanco"></div>
+    <!-- ============================================================
+         CONTENIDO PRINCIPAL
+    ============================================================ -->
+    <main>
+        <div class="hero">
+            <button class="btn-ver2" type="button">Ver Vehículos disponibles</button>
+        </div>
+
+        <section class="search-panel">
+            <form class="search-form" id="searchForm">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="modelo">Modelo</label>
+                        <select id="modelo" name="modelo">
+                            <option value="">Selecciona un modelo</option>
+                            <option value="bmw-serie-1">BMW Serie 1</option>
+                            <option value="bmw-serie-2">BMW Serie 2</option>
+                            <option value="bmw-serie-3">BMW Serie 3</option>
+                            <option value="bmw-serie-4">BMW Serie 4</option>
+                            <option value="bmw-serie-5">BMW Serie 5</option>
+                            <option value="bmw-serie-7">BMW Serie 7</option>
+                            <option value="bmw-x1">BMW X1</option>
+                            <option value="bmw-x2">BMW X2</option>
+                            <option value="bmw-x3">BMW X3</option>
+                            <option value="bmw-x5">BMW X5</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="version">Motorización / Versión</label>
+                        <select id="version" name="version">
+                            <option value="">Selecciona motorización/versión</option>
+                            <option value="1.0">1.0</option>
+                            <option value="1.2">1.2</option>
+                            <option value="1.4">1.4</option>
+                            <option value="1.6">1.6</option>
+                            <option value="1.8">1.8</option>
+                            <option value="2.0">2.0</option>
+                            <option value="2.4">2.4</option>
+                            <option value="2.5">2.5</option>
+                            <option value="3.0">3.0</option>
+                            <option value="3.5">3.5</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="propulsion">Propulsión</label>
+                        <select id="propulsion" name="propulsion">
+                            <option value="">Selecciona propulsión</option>
+                            <option value="electrico">Eléctrico</option>
+                            <option value="hibrido">Híbrido</option>
+                            <option value="gasolina">Gasolina</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="provincia">Provincia</label>
+                        <select id="provincia" name="provincia">
+                            <option value="">Selecciona una provincia</option>
+                            <option value="pinar-del-rio">Pinar del Río</option>
+                            <option value="artemisa">Artemisa</option>
+                            <option value="la-habana">La Habana</option>
+                            <option value="mayabeque">Mayabeque</option>
+                            <option value="matanzas">Matanzas</option>
+                            <option value="villa-clara">Villa Clara</option>
+                            <option value="cienfuegos">Cienfuegos</option>
+                            <option value="sancti-spiritus">Sancti Spíritus</option>
+                            <option value="ciego-de-avila">Ciego de Ávila</option>
+                            <option value="camaguey">Camagüey</option>
+                            <option value="las-tunas">Las Tunas</option>
+                            <option value="granma">Granma</option>
+                            <option value="holguin">Holguín</option>
+                            <option value="santiago-de-cuba">Santiago de Cuba</option>
+                            <option value="guantanamo">Guantánamo</option>
+                            <option value="isla-de-la-juventud">Isla de la Juventud</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group switch-group">
+                        <label class="switch-label">Vehículo certificado</label>
+                        <div class="switch-wrapper">
+                            <span class="switch-text" id="switchText">No</span>
+                            <label class="switch">
+                                <input type="checkbox" id="certificado" name="certificado">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group button-group">
+                        <button type="submit" class="btn-ver">Ver vehículos disponibles</button>
+                    </div>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="carritos">
+            <div class="carrogasolina">
+                <p>VEHÍCULOS ELÉCTRICOS E HÍBRIDOS ENCHUFABLES</p>
+                <button class="botonmuerto1" type="button">Comparar</button>
+            </div>
+            <div class="carroelectrico">
+                <p>OFERTAS BMW OUTLET POR TIEMPO LIMITADO</p>
+                <button class="botonmuerto1" type="button">Ver Vehículos disponibles</button>
+            </div>
+        </section>
+
+        <section class="textofinal">
+            <h1>Coches BMW segunda mano, ocasión y Km 0</h1>
+            <p>Gracias a BMW Premium Selection tienes a tu disposición una amplia gama de vehículos de ocasión
+                de BMW que cuentan con las mejores condiciones de garantía.
+                Si escoges un coche de segunda mano de BMW, estás adquiriendo un vehículo de plena confianza y
+                seguridad, que te ofrece un rendimiento excepcional para que puedas disfrutar del placer de la conducción.</p>
+        </section>
+
+        <!-- ============================================================
+             EXPOSITORES (4 tarjetas rectangulares más altas que anchas)
+        ============================================================ -->
+        <section class="coches-premium">
+
+            <div class="coche-card">
+                <div class="coche-slider">
+                    <button type="button" class="flecha izquierda" aria-label="Imagen anterior">❮</button>
+                    <img src="c1x2.bmp" alt="BMW X2 vista 1" class="coche-imagen activa">
+                    <img src="c1.bmp"   alt="BMW X2 vista 2" class="coche-imagen">
+                    <button type="button" class="flecha derecha" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="coche-info">
+                    <h3>BMW X2</h3>
+                    <p class="coche-meta">2024 • Híbrido • 18.000 km</p>
+                    <p class="coche-precio">Desde 39.900 €</p>
+                    <p class="coche-desc">SUV compacto con acabado M Sport, techo panorámico y faros LED adaptativos.</p>
+                </div>
+            </div>
+
+            <div class="coche-card">
+                <div class="coche-slider">
+                    <button type="button" class="flecha izquierda" aria-label="Imagen anterior">❮</button>
+                    <img src="c2x1.bmp" alt="BMW Serie 3 vista 1" class="coche-imagen activa">
+                    <img src="c2x2.bmp" alt="BMW Serie 3 vista 2" class="coche-imagen">
+                    <button type="button" class="flecha derecha" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="coche-info">
+                    <h3>BMW Serie 3</h3>
+                    <p class="coche-meta">2023 • Diésel • 25.000 km</p>
+                    <p class="coche-precio">Desde 34.500 €</p>
+                    <p class="coche-desc">Sedán deportivo con cambio automático Steptronic y paquete ConnectedDrive.</p>
+                </div>
+            </div>
+
+            <div class="coche-card">
+                <div class="coche-slider">
+                    <button type="button" class="flecha izquierda" aria-label="Imagen anterior">❮</button>
+                    <img src="c3x1.bmp" alt="BMW X5 vista 1" class="coche-imagen activa">
+                    <img src="c3x2.bmp" alt="BMW X5 vista 2" class="coche-imagen">
+                    <button type="button" class="flecha derecha" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="coche-info">
+                    <h3>BMW X5</h3>
+                    <p class="coche-meta">2024 • Gasolina • 10.000 km</p>
+                    <p class="coche-precio">Desde 68.900 €</p>
+                    <p class="coche-desc">SUV premium con tracción xDrive, suspensión adaptativa y acabado xLine.</p>
+                </div>
+            </div>
+
+            <div class="coche-card">
+                <div class="coche-slider">
+                    <button type="button" class="flecha izquierda" aria-label="Imagen anterior">❮</button>
+                    <img src="c4x1.bmp" alt="BMW Serie 4 Coupé vista 1" class="coche-imagen activa">
+                    <img src="c4x2.bmp" alt="BMW Serie 4 Coupé vista 2" class="coche-imagen">
+                    <button type="button" class="flecha derecha" aria-label="Imagen siguiente">❯</button>
+                </div>
+                <div class="coche-info">
+                    <h3>BMW Serie 4 Coupé</h3>
+                    <p class="coche-meta">2024 • Gasolina • 5.000 km</p>
+                    <p class="coche-precio">Desde 49.900 €</p>
+                    <p class="coche-desc">Coupé deportivo con diseño elegante, motor TwinPower Turbo y cuadro digital.</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Fondo oscuro -->
+    <div class="backdrop" id="backdrop"></div>
+
+    <!-- ============================================================
+         PANEL DESPLEGABLE CON 4 TEXTOS E IMAGEN
+    ============================================================ -->
+    <div class="panel" id="panel">
+        <button class="panel-close" id="panelClose" aria-label="Cerrar" type="button">&times;</button>
+
+        <div class="panel-body">
+            <div class="panel-list">
+                <h2 class="panel-title" id="panelTitle">Sección</h2>
+                <ul class="items" id="itemsList"></ul>
+            </div>
+
+            <div class="panel-image">
+                <div class="single-image">
+                    <img id="singleImg" src="" alt="">
+                    <div class="single-text">
+                        <h3 id="singleTitle"></h3>
+                        <p id="singleText"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- ============================================================
+     SECCIÓN ALERTAS + PREMIUM SELECTION / OUTLET
+============================================================ -->
+<div class="seccionfinal">   
+<section class="seccion-alertas">
+    <div class="banner-fondo">
+    <div class="banner-fondo-texto">
+        <h2>¿NO HAS ENCONTRADO EL COCHE QUE ESTÁS BUSCANDO?</h2>
+        <p>Descubre el nuevo sistema de alertas BMW para recibir avisos sobre la disponibilidad de vehículos de tu interés.</p>
+        <button class="botonmuerto1" type="button">Ver más</button>
+    </div>
+
+    <div class="banner-fondo-imagen">
+        <img src="cocheshome.jpg" alt="Imagen superpuesta">
+    </div>
+</div> 
+
+    <div class="alertas-bottom">
+        <div class="alerta-card">
+            <img src="premium1.jpg" alt="BMW Premium Selection">
+            <div class="alerta-card-texto">
+                <h3>BMW PREMIUM SELECTION</h3>
+                <p class="alerta-subtitulo">Tu vehículo seminuevo certificado</p>
+                <p>BMW Premium Selection ofrece una amplia variedad de Vehículos Seminuevos con condiciones inmejorables. Todos ellos certificados, revisados y con 2 años de garantía.</p>
+            </div>
+        </div>
+
+        <div class="alerta-card">
+            <img src="premium2.jpg" alt="BMW Outlet">
+            <div class="alerta-card-texto">
+                <h3>BMW OUTLET</h3>
+                <p class="alerta-subtitulo">Ofertas disponibles por un tiempo limitado</p>
+                <p>En BMW Outlet podrás encontrar una amplia selección de vehículos a un precio único por tiempo limitado. Descubre grandes descuentos en todos los coches de segunda mano BMW y consigue el BMW de tus sueños.</p>
+            </div>
+        </div>
+    </div>
+
+</section>
+<!-- ============================================================
+     GALERÍA 5 IMÁGENES CON ACERCAMIENTO AL HOVER
+============================================================ -->
+<section class="galeria-5">
+    <div class="galeria-5-item"><img src="gal1.jpg" alt="Imagen 1"></div>
+    <div class="galeria-5-item"><img src="gal2.jpg" alt="Imagen 2"></div>
+    <div class="galeria-5-item"><img src="gal3.jpg" alt="Imagen 3"></div>
+    <div class="galeria-5-item"><img src="gal4.jpg" alt="Imagen 4"></div>
+    <div class="galeria-5-item"><img src="gal5.jpg" alt="Imagen 5"></div>
+</section>
+<!-- ============================================================
+     SLIDERS DE PROVINCIAS Y MODELOS (minimalista, cerrados al cargar)
+============================================================ -->
+<section class="sliders-bmw">
+
+    <!-- Slider 1: Provincias -->
+    <div class="slider-bloque">
+        <h2 class="slider-titulo">
+            Encuentra tu BMW de segunda mano en tu provincia
+            <button class="slider-toggle" type="button" aria-expanded="false" aria-controls="contenidoProvincias" aria-label="Mostrar u ocultar provincias">
+                <span class="slider-toggle-flecha">▴</span>
+            </button>
+        </h2>
+
+        <div class="slider-contenido" id="contenidoProvincias">
+            <div class="slider-wrapper">
+                <div class="slider-track" id="sliderProvincias">
+                    <button class="slider-item" type="button">Álava</button>
+                    <button class="slider-item" type="button">Albacete</button>
+                    <button class="slider-item" type="button">Alicante</button>
+                    <button class="slider-item" type="button">Almería</button>
+                    <button class="slider-item" type="button">Asturias</button>
+                    <button class="slider-item" type="button">Ávila</button>
+                    <button class="slider-item" type="button">Badajoz</button>
+                    <button class="slider-item" type="button">Barcelona</button>
+                    <button class="slider-item" type="button">Burgos</button>
+                    <button class="slider-item" type="button">Cáceres</button>
+                    <button class="slider-item" type="button">Cádiz</button>
+                    <button class="slider-item" type="button">Cantabria</button>
+                    <button class="slider-item" type="button">Castellón</button>
+                    <button class="slider-item" type="button">Ciudad Real</button>
+                    <button class="slider-item" type="button">Córdoba</button>
+                    <button class="slider-item" type="button">Coruña</button>
+                    <button class="slider-item" type="button">Girona</button>
+                    <button class="slider-item" type="button">Granada</button>
+                    <button class="slider-item" type="button">Guadalajara</button>
+                    <button class="slider-item" type="button">Guipuzcoa</button>
+                    <button class="slider-item" type="button">Huelva</button>
+                    <button class="slider-item" type="button">Huesca</button>
+                    <button class="slider-item" type="button">Illes Balears</button>
+                    <button class="slider-item" type="button">Jaén</button>
+                    <button class="slider-item" type="button">La Rioja</button>
+                    <button class="slider-item" type="button">Las Palmas</button>
+                    <button class="slider-item" type="button">León</button>
+                    <button class="slider-item" type="button">Lleida</button>
+                    <button class="slider-item" type="button">Lugo</button>
+                    <button class="slider-item" type="button">Madrid</button>
+                    <button class="slider-item" type="button">Málaga</button>
+                    <button class="slider-item" type="button">Murcia</button>
+                    <button class="slider-item" type="button">Navarra</button>
+                    <button class="slider-item" type="button">Ourense</button>
+                    <button class="slider-item" type="button">Palencia</button>
+                    <button class="slider-item" type="button">Pontevedra</button>
+                    <button class="slider-item" type="button">Salamanca</button>
+                    <button class="slider-item" type="button">Santa Cruz de Tenerife</button>
+                    <button class="slider-item" type="button">Segovia</button>
+                    <button class="slider-item" type="button">Sevilla</button>
+                    <button class="slider-item" type="button">Tarragona</button>
+                    <button class="slider-item" type="button">Teruel</button>
+                    <button class="slider-item" type="button">Toledo</button>
+                    <button class="slider-item" type="button">Valencia</button>
+                    <button class="slider-item" type="button">Valladolid</button>
+                    <button class="slider-item" type="button">Vizcaya</button>
+                    <button class="slider-item" type="button">Zamora</button>
+                    <button class="slider-item" type="button">Zaragoza</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slider 2: Modelos -->
+    <div class="slider-bloque">
+        <h2 class="slider-titulo">
+            Encuentra tu modelo de Preferencia BMW de segunda mano
+            <button class="slider-toggle" type="button" aria-expanded="false" aria-controls="contenidoModelos" aria-label="Mostrar u ocultar modelos">
+                <span class="slider-toggle-flecha">▴</span>
+            </button>
+        </h2>
+
+        <div class="slider-contenido" id="contenidoModelos">
+            <div class="slider-wrapper">
+                <div class="slider-track" id="sliderModelos">
+                    <button class="slider-item" type="button">i3</button>
+                    <button class="slider-item" type="button">i4</button>
+                    <button class="slider-item" type="button">i5</button>
+                    <button class="slider-item" type="button">i7</button>
+                    <button class="slider-item" type="button">i8</button>
+                    <button class="slider-item" type="button">iX</button>
+                    <button class="slider-item" type="button">iX1</button>
+                    <button class="slider-item" type="button">iX2</button>
+                    <button class="slider-item" type="button">iX3</button>
+                    <button class="slider-item" type="button">M</button>
+                    <button class="slider-item" type="button">Serie 1</button>
+                    <button class="slider-item" type="button">Serie 2</button>
+                    <button class="slider-item" type="button">Serie 3</button>
+                    <button class="slider-item" type="button">Serie 4</button>
+                    <button class="slider-item" type="button">Serie 5</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+</div>
+
+
+    <script src="script.js"></script>
+</body>
+<footer>© BMW Ibérica 2026
+
+Aviso legal
+Política de Privacidad
+Política Cookies
+Reglamento (UE) 2022/2065 de Servicios Digital</footer>
+</html>
