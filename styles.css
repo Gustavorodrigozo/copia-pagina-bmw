@@ -146,7 +146,7 @@ body {color: #0d3370;
 }
 
 /* ============================================================
-   BARRA DE NAVEGACIÓN
+   BARRA DE NAVEGACIÓN (fija, se oculta al bajar y vuelve al subir)
 ============================================================ */
 nav {
     display: flex;
@@ -154,12 +154,31 @@ nav {
     align-items: center;
     background-color: rgba(255, 255, 255, 0);
     padding: 0 20px;
-    position: sticky;
+    position: fixed;              /* 👈 fixed para poder ocultarla/mostrarla */
     top: 0;
+    left: 0;
+    width: 100%;
     z-index: 100;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
     backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     pointer-events: auto;
+
+    /* 👇 Animación de subida/bajada */
+    will-change: transform;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.3s ease;
+}
+
+/* Estado: oculta (sube hacia arriba) */
+nav.nav-oculta {
+    transform: translateY(-100%);
+}
+
+/* Estado: con fondo sólido cuando hay scroll */
+nav.nav-scrolled {
+    background-color: rgba(15, 41, 82, 0.92);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
 }
 
 nav ul {
@@ -512,7 +531,6 @@ main {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     display: flex;
     flex-direction: column;
-    /* Formato rectangular: más alto que ancho */
     aspect-ratio: 3 / 4;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -734,9 +752,10 @@ main {
     max-width: 90%;
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
+
 .espacio-blanco {
-    height: 390px;          /* 👈 el alto del hueco */
-    background:transparent;     /* blanco */
+    height: 390px;
+    background: transparent;
     width: 100%;
 }
 
@@ -789,6 +808,7 @@ main {
     .coches-premium { grid-template-columns: 1fr; }
     .coche-card { aspect-ratio: 3 / 4; }
 }
+
 /* ============================================================
    SECCIÓN ALERTAS + PREMIUM SELECTION / OUTLET
 ============================================================ */
@@ -802,7 +822,6 @@ main {
     gap: 40px;
 }
 
-/* --- Bloque superior --- */
 .alertas-top {
     display: grid;
     grid-template-columns: 1fr 1.6fr;
@@ -816,15 +835,12 @@ main {
     min-height: 320px;
     border-radius: 12px;
     overflow: hidden;
-
-    /* 👇 Imagen de fondo + capa oscura encima */
     background-image:
         linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
         url("cocheshome.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -833,7 +849,6 @@ main {
     color: #fff;
 }
 
-/* Texto a la izquierda */
 .banner-fondo-texto {
     max-width: 55%;
     z-index: 1;
@@ -853,7 +868,6 @@ main {
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
 }
 
-/* Imagen superpuesta a la derecha */
 .banner-fondo-imagen {
     flex-shrink: 0;
     width: 40%;
@@ -872,7 +886,6 @@ main {
     filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.5));
 }
 
-/* Responsive */
 @media (max-width: 900px) {
     .banner-fondo {
         flex-direction: column;
@@ -907,7 +920,7 @@ main {
 
 .alertas-imagenes {
     display: grid;
-    grid-template-columns: 2fr 1fr;   /* ancha + cuadrada */
+    grid-template-columns: 2fr 1fr;
     gap: 16px;
 }
 
@@ -927,17 +940,14 @@ main {
     display: block;
 }
 
-/* La cuadrada fuerza proporción 1:1 */
 .alerta-cuadrada {
     aspect-ratio: 1 / 1;
 }
 
-/* La ancha se adapta a la altura de la cuadrada */
 .alerta-ancha {
     aspect-ratio: 2 / 1;
 }
 
-/* --- Bloque inferior: dos imágenes lado a lado --- */
 .alertas-bottom {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -994,7 +1004,6 @@ main {
     color: #475569;
 }
 
-/* --- Responsive --- */
 @media (max-width: 900px) {
     .alertas-top {
         grid-template-columns: 1fr;
@@ -1024,7 +1033,9 @@ main {
     .alerta-card img {
         height: 180px;
     }
-}/* ============================================================
+}
+
+/* ============================================================
    GALERÍA 5 IMÁGENES CON ACERCAMIENTO AL HOVER
 ============================================================ */
 .galeria-5 {
@@ -1033,7 +1044,7 @@ main {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 24px;                 /* 👈 espacio entre imágenes */
+    gap: 24px;
     padding: 20px 0;
     margin-bottom: 80px;
     pointer-events: auto;
@@ -1042,7 +1053,7 @@ main {
 .galeria-5-item {
     flex: 1 1 0;
     max-width: 220px;
-    aspect-ratio: 1 / 1;       /* cuadrado, cámbialo si quieres */
+    aspect-ratio: 1 / 1;
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
@@ -1058,19 +1069,16 @@ main {
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Al pasar el ratón por la galería, todas se acercan un poco al centro */
 .galeria-5:hover .galeria-5-item:nth-child(1) { transform: translateX(12px); }
 .galeria-5:hover .galeria-5-item:nth-child(2) { transform: translateX(6px); }
 .galeria-5:hover .galeria-5-item:nth-child(3) { transform: translateX(0); }
 .galeria-5:hover .galeria-5-item:nth-child(4) { transform: translateX(-6px); }
 .galeria-5:hover .galeria-5-item:nth-child(5) { transform: translateX(-12px); }
 
-/* Opcional: un pequeño zoom interno de la imagen (no del marco) */
 .galeria-5-item:hover img {
     transform: scale(1.06);
 }
 
-/* --- Responsive --- */
 @media (max-width: 900px) {
     .galeria-5 {
         gap: 16px;
@@ -1087,160 +1095,9 @@ main {
         flex: 1 1 calc(50% - 16px);
     }
 }
-/* ============================================================
-   SLIDERS DE PROVINCIAS Y MODELOS (con flecha para ocultar)
-============================================================ */
-.sliders-bmw {
-    max-width: 1280px;
-    width: 100%;
-    pointer-events: auto;
-    margin-bottom: 80px;
-    display: flex;
-    flex-direction: column;
-    gap: 50px;
-}
 
-.slider-bloque {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.slider-titulo {
-    font-size: 20px;
-    font-weight: 800;
-    color: #fff;
-    letter-spacing: 0.5px;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
-    padding-left: 4px;
-}
-
-/* Contenedor plegable con animación */
-.slider-contenido {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.slider-contenido.activo {
-    grid-template-rows: 1fr;
-}
-
-.slider-contenido > .slider-wrapper {
-    overflow: hidden;
-    min-height: 0;
-}
-
-/* Wrapper con la raya negra debajo */
-.slider-wrapper {
-    position: relative;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 14px;
-    cursor: grab;
-    transition: opacity 0.25s ease;
-}
-
-.slider-wrapper:active { cursor: grabbing; }
-
-.slider-wrapper::-webkit-scrollbar { display: none; }
-
-/* La raya negra por debajo */
-.slider-wrapper::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2px;
-    background-color: #000000;
-    pointer-events: none;
-}
-
-/* Track: fila de items */
-.slider-track {
-    display: flex;
-    gap: 14px;
-    width: max-content;
-    padding: 4px 2px;
-}
-
-/* Items: fondo transparente */
-.slider-item {
-    flex: 0 0 auto;
-    background: transparent;
-    border: 1px solid transparent;
-    color: #ffffff;
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 500;
-    padding: 8px 16px;
-    border-radius: 6px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: color 0.25s, border-color 0.25s, background-color 0.25s;
-}
-
-.slider-item:hover,
-.slider-item.activo {
-    color: #1c69d4;
-    border-color: #1c69d4;
-    background-color: rgba(28, 105, 212, 0.12);
-}
-
-.slider-item.activo { font-weight: 700; }
-
-/* Botón flecha al final de la barra */
-.slider-toggle {
-    align-self: flex-end;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    color: #ffffff;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    padding: 6px 14px;
-    border-radius: 20px;
-    cursor: pointer;
-    margin-top: 4px;
-    transition: background-color 0.25s, border-color 0.25s, color 0.25s;
-}
-
-.slider-toggle:hover {
-    background-color: #1c69d4;
-    border-color: #1c69d4;
-    color: #719cce;
-}
-
-.slider-toggle-flecha {
-    display: inline-block;
-    font-size: 14px;
-    line-height: 1;
-    transition: transform 0.3s ease;
-}
-
-/* Cuando está cerrado, la flecha apunta hacia abajo */
-.slider-toggle[aria-expanded="false"] .slider-toggle-flecha {
-    transform: rotate(180deg);
-}
-
-/* --- Responsive --- */
-@media (max-width: 700px) {
-    .slider-titulo { font-size: 17px; }
-    .slider-item   { font-size: 14px; padding: 7px 12px; }
-    .slider-toggle { font-size: 12px; padding: 5px 12px; }
-}
 /* ============================================================
    SLIDERS DE PROVINCIAS Y MODELOS (minimalista, centrado)
-============================================================ */
-/* ============================================================
-   SLIDERS DE PROVINCIAS Y MODELOS (grid 5 columnas, minimalista)
 ============================================================ */
 .sliders-bmw {
     max-width: 1100px;
@@ -1259,7 +1116,6 @@ main {
     width: 100%;
 }
 
-/* Título con la flecha al lado, centrado */
 .slider-titulo {
     display: flex;
     align-items: center;
@@ -1303,7 +1159,6 @@ main {
     transform: rotate(180deg);
 }
 
-/* Contenedor plegable */
 .slider-contenido {
     display: grid;
     grid-template-rows: 0fr;
@@ -1325,13 +1180,11 @@ main {
     padding-bottom: 10px;
 }
 
-/* Wrapper con raya sutil */
 .slider-wrapper {
     position: relative;
-    overflow: hidden;               /* 👈 ya no hay scroll horizontal */
+    overflow: hidden;
 }
 
-/* Raya inferior casi invisible */
 .slider-wrapper::after {
     content: "";
     position: absolute;
@@ -1343,16 +1196,14 @@ main {
     pointer-events: none;
 }
 
-/* 👇 Grid de 5 columnas máximo */
 .slider-track {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 10px 24px;                 /* 10px entre filas, 24px entre columnas */
+    gap: 10px 24px;
     padding: 6px 0 14px;
     width: 100%;
 }
 
-/* Items: texto minimalista, alineado a la izquierda de su columna */
 .slider-item {
     background: transparent;
     border: none;
@@ -1377,7 +1228,6 @@ main {
     text-decoration-thickness: 1px;
 }
 
-/* --- Responsive --- */
 @media (max-width: 900px) {
     .slider-track { grid-template-columns: repeat(4, 1fr); }
 }
@@ -1391,12 +1241,13 @@ main {
 @media (max-width: 480px) {
     .slider-track  { grid-template-columns: repeat(2, 1fr); }
 }
+
 /* ============================================================
-   BARRA FLOTANTE DERECHA (más abajo)
+   BARRA FLOTANTE DERECHA (3 iconos, sube con el scroll)
 ============================================================ */
 .barra-flotante {
     position: fixed;
-    top: 78%;                          /* 👈 antes 58% → ahora 68% (más abajo) */
+    top: 78%;
     right: 20px;
     transform: translateY(-50%);
     z-index: 500;
@@ -1408,9 +1259,12 @@ main {
     padding: 7px;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     pointer-events: auto;
+
+    /* 👇 preparar el navegador para animar transform y opacity */
+    will-change: transform, opacity;
+    transition: opacity 0.25s ease;    /* solo opacity; NO transform (rompería el parallax fluido) */
 }
 
-/* Cada item */
 .barra-flotante-item {
     position: relative;
     display: flex;
@@ -1437,14 +1291,12 @@ main {
     height: 100%;
 }
 
-/* Tooltip */
 .barra-flotante-texto {
     position: absolute;
     right: 100%;
     top: 50%;
     transform: translateY(-50%);
     margin-right: 10px;
-
     background-color: #1c69d4;
     color: #fff;
     font-size: 12px;
@@ -1453,7 +1305,6 @@ main {
     padding: 6px 12px;
     border-radius: 6px;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -1461,7 +1312,6 @@ main {
     transform: translateY(-50%) translateX(6px);
 }
 
-/* Flechita del tooltip */
 .barra-flotante-texto::after {
     content: "";
     position: absolute;
@@ -1472,17 +1322,15 @@ main {
     border-left-color: #1c69d4;
 }
 
-/* Mostrar tooltip al hover */
 .barra-flotante-item:hover .barra-flotante-texto {
     opacity: 1;
     visibility: visible;
     transform: translateY(-50%) translateX(0);
 }
 
-/* Responsive: aún más abajo en móvil */
 @media (max-width: 600px) {
     .barra-flotante {
-        top: 72%;                      /* 👈 en móvil más abajo todavía */
+        top: 72%;
         right: 10px;
         padding: 5px;
         gap: 4px;
@@ -1496,4 +1344,10 @@ main {
         padding: 5px 10px;
     }
 }
-.seccionfinal{display: grid;flex-direction: row;flex-wrap: nowrap;justify-content: center;}
+
+.seccionfinal {
+    display: grid;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+}

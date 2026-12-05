@@ -4,6 +4,8 @@
    - Panel desplegable con 4 títulos + imagen única
    - Formulario de búsqueda
    - Expositores de coches con carrusel de 2 imágenes
+   - Parallax (fondo, flechas, dots y barra flotante)
+   - Navbar: ocultar al bajar, mostrar al subir
 ============================================================ */
 
 /* ------------------------------------------------------------
@@ -51,18 +53,18 @@ const DATOS = {
         titulo: 'Servicios',
         items: [
             { texto: 'Consultoría',   imagen: 'im5.jpg', caption: 'Asesoramiento personalizado' },
-            { texto: 'Financiación',  imagen: 'im6.jpg',   caption: 'BMW Bank a tu medida' },
-            { texto: 'Garantía',      imagen: 'im7.jpg',  caption: '2 años de garantía oficial' },
-            { texto: 'Mantenimiento', imagen: 'im8.jpg',  caption: 'Servicio técnico oficial' }
+            { texto: 'Financiación',  imagen: 'im6.jpg', caption: 'BMW Bank a tu medida' },
+            { texto: 'Garantía',      imagen: 'im7.jpg', caption: '2 años de garantía oficial' },
+            { texto: 'Mantenimiento', imagen: 'im8.jpg', caption: 'Servicio técnico oficial' }
         ]
     },
     productos: {
         titulo: 'Productos',
         items: [
-            { texto: 'BMW Serie 3', imagen: 'im9.jpg', caption: 'Sedán deportivo' },
+            { texto: 'BMW Serie 3', imagen: 'im9.jpg',  caption: 'Sedán deportivo' },
             { texto: 'BMW X1',      imagen: 'im10.jpg', caption: 'SUV compacto' },
             { texto: 'BMW X5',      imagen: 'im11.jpg', caption: 'SUV premium' },
-            { texto: 'BMW i4',      imagen: 'im2.jpg', caption: 'Eléctrico deportivo' }
+            { texto: 'BMW i4',      imagen: 'im2.jpg',  caption: 'Eléctrico deportivo' }
         ]
     },
     contacto: {
@@ -228,8 +230,6 @@ searchForm.addEventListener('submit', (e) => {
 
 /* ------------------------------------------------------------
    7. CARRUSEL DE EXPOSITORES (2 imágenes por tarjeta)
-   - Delegación de eventos: un solo listener para todas las flechas
-   - Autoplay opcional cada 5s, pausa al pasar el ratón
 ------------------------------------------------------------ */
 document.addEventListener('click', (event) => {
     const flecha = event.target.closest('.flecha');
@@ -276,17 +276,20 @@ document.querySelectorAll('.coche-card').forEach((card) => {
     });
 });
 
-//* ------------------------------------------------------------
-  
+/* ------------------------------------------------------------
+   8. PARALLAX (fondo, flechas, dots y barra flotante)
+------------------------------------------------------------ */
+const bgParallax     = document.getElementById('bgCarousel');
+const bgPrevEl       = document.getElementById('bgPrev');
+const bgNextEl       = document.getElementById('bgNext');
+const bgDotsEl       = document.getElementById('bgDots');
+const barraFlotante  = document.querySelector('.barra-flotante');
 
-const bgParallax = document.getElementById('bgCarousel');
-const bgPrevEl   = document.getElementById('bgPrev');
-const bgNextEl   = document.getElementById('bgNext');
-const bgDotsEl   = document.getElementById('bgDots');
+const FACTOR_PARALLAX = 1.2;   // fondo, flechas y dots
+const FACTOR_BARRA    = 0.6;   // barra flotante (más bajo = sube más lento)
 
-const FACTOR_PARALLAX = 1.2;   // 👈 cámbialo aquí si quieres más/menos
 let scrollActual = 0;
-let ticking = false;
+let tickingParallax = false;
 
 function actualizarParallax() {
     const desplazamiento = scrollActual * FACTOR_PARALLAX;
@@ -298,41 +301,111 @@ function actualizarParallax() {
     bgPrevEl.style.transform = `translateY(calc(-50% - ${desplazamiento}px))`;
     bgNextEl.style.transform = `translateY(calc(-50% - ${desplazamiento}px))`;
 
-    // Dots: combinan su centrado horizontal (-50%) con el parallax vertical
+    // Dots: centrado horizontal (-50%) + parallax vertical
     bgDotsEl.style.transform = `translate(-50%, -${desplazamiento}px)`;
 
-    ticking = false;
+    // Barra flotante: mantiene su -50% base y sube con el scroll
+    if (barraFlotante) {
+        const desplazamientoBarra = scrollActual * FACTOR_BARRA;
+        barraFlotante.style.transform =
+            `translateY(calc(-50% - ${desplazamientoBarra}px))`;
+
+        // Ocultarla cuando suba demasiado (cerca del borde superior)
+        const limite         = window.innerHeight * 0.15;
+        const posicionActual = window.innerHeight * 0.78 - desplazamientoBarra;
+        if (posicionActual < limite) {
+            barraFlotante.style.opacity = '0';
+            barraFlotante.style.pointerEvents = 'none';
+        } else {
+            barraFlotante.style.opacity = '1';
+            barraFlotante.style.pointerEvents = 'auto';
+        }
+    }
+
+    tickingParallax = false;
 }
 
 window.addEventListener('scroll', () => {
     scrollActual = window.scrollY || window.pageYOffset;
-    if (!ticking) {
+    if (!tickingParallax) {
         window.requestAnimationFrame(actualizarParallax);
-        ticking = true;
+        tickingParallax = true;
     }
 }, { passive: true });
 
 actualizarParallax();
+
 /* ------------------------------------------------------------
-   11. TOGGLE DE LOS SLIDERS (ocultar / mostrar opciones)
+   9. NAVBAR: ocultar al bajar, mostrar al subir
+------------------------------------------------------------ */
+const mainNav = document.getElementById('mainNav');
+const UMBRAL_SCROLL = 80;   // píxeles de scroll antes de empezar a ocultar
+
+let lastScrollY     = window.scrollY || window.pageYOffset;
+let tickingNav      = false;
+
+function actualizarNavbar() {
+    const scrollY = window.scrollY || window.pageYOffset;
+
+    // Cerca del top: siempre visible, sin fondo sólido
+    if (scrollY <= UMBRAL_SCROLL) {
+        mainNav.classList.remove('nav-oculta');
+        mainNav.classList.remove('nav-scrolled');
+        lastScrollY = scrollY;
+        return;
+    }
+
+    // Añadir fondo sólido cuando ya hay scroll
+    mainNav.classList.add('nav-scrolled');
+
+    // Detectar dirección del scroll
+    const bajando = scrollY > lastScrollY;
+
+    if (bajando) {
+        // Bajando → ocultar (sube hacia arriba)
+        mainNav.classList.add('nav-oculta');
+    } else {
+        // Subiendo → mostrar
+        mainNav.classList.remove('nav-oculta');
+    }
+
+    lastScrollY = scrollY;
+}
+
+window.addEventListener('scroll', () => {
+    if (!tickingNav) {
+        window.requestAnimationFrame(() => {
+            actualizarNavbar();
+            tickingNav = false;
+        });
+        tickingNav = true;
+    }
+}, { passive: true });
+
+actualizarNavbar();
+
+/* ------------------------------------------------------------
+   10. TOGGLE DE LOS SLIDERS (ocultar / mostrar opciones)
 ------------------------------------------------------------ */
 document.querySelectorAll('.slider-toggle').forEach((btn) => {
     btn.addEventListener('click', () => {
-        const bloque = btn.closest('.slider-bloque');
+        const bloque    = btn.closest('.slider-bloque');
         const contenido = bloque.querySelector('.slider-contenido');
-        const abierto = contenido.classList.toggle('activo');
+        const abierto   = contenido.classList.toggle('activo');
 
         btn.setAttribute('aria-expanded', abierto ? 'true' : 'false');
-        btn.querySelector('.slider-toggle-texto').textContent = abierto
-            ? (bloque.querySelector('#sliderProvincias') ? 'Ocultar provincias' : 'Ocultar modelos')
-            : (bloque.querySelector('#sliderProvincias') ? 'Mostrar provincias' : 'Mostrar modelos');
+
+        const toggleTexto = btn.querySelector('.slider-toggle-texto');
+        if (toggleTexto) {
+            toggleTexto.textContent = abierto
+                ? (bloque.querySelector('#sliderProvincias') ? 'Ocultar provincias' : 'Ocultar modelos')
+                : (bloque.querySelector('#sliderProvincias') ? 'Mostrar provincias' : 'Mostrar modelos');
+        }
     });
 });
 
-
-
 /* ------------------------------------------------------------
-   8. INICIALIZACIÓN
+   11. INICIALIZACIÓN
 ------------------------------------------------------------ */
 mostrarBgSlide(0);
 iniciarBgAutoplay();
